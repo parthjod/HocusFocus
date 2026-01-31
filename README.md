@@ -5,7 +5,7 @@ A Chrome browser extension that locks you in fullscreen YouTube videos to preven
 ## Features
 
 - 🎯 **Instant Rubber-Band Fullscreen**: Any exit attempt (Esc, F11, etc.) immediately snaps back to fullscreen
-- 🔒 **3-Stage Password Exit**: Must enter password twice with confirmation to truly exit
+- 🔒 **2-Stage Password Exit**: Must enter password twice with confirmation to truly exit
 - 🚫 **Keyboard Shortcut Blocking**: Blocks Escape, F11, Alt+Enter with notifications
 - 📱 **Floating Lock Button**: Appears immediately when entering fullscreen
 - ⚡ **Real-Time Monitoring**: 100ms check interval for instant response
@@ -14,7 +14,7 @@ A Chrome browser extension that locks you in fullscreen YouTube videos to preven
 ## Installation
 
 1. Clone this repository
-2. Run `npm install` and `npm run build:extension`
+2. Run `cd app` and `npm install`and `npm run build:extension`
 3. Go to Chrome Extensions (`chrome://extensions/`)
 4. Enable "Developer mode"
 5. Click "Load unpacked" and select the `dist` folder
@@ -87,4 +87,4 @@ MIT License - see LICENSE file for details.
 
 ---
 
-**Built with ❤️ for focus and productivity enthusiasts**
+**Built with ❤️ by PJ**

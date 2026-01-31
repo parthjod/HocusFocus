@@ -567,11 +567,24 @@ function blockKeyboardShortcuts() {
       
       // Immediately force back to fullscreen (rubber-band effect)
       if (isLocked) {
+        // Create a user click event to trigger fullscreen
+        const clickEvent = new MouseEvent('click', {
+          bubbles: true,
+          cancelable: true,
+          view: window
+        });
+        
         setTimeout(() => {
           if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen({
-              navigationUI: "hide"
-            }).catch(() => {});
+            // Trigger a click on the document first to create user gesture
+            document.documentElement.dispatchEvent(clickEvent);
+            
+            // Then request fullscreen
+            setTimeout(() => {
+              document.documentElement.requestFullscreen({
+                navigationUI: "hide"
+              }).catch(() => {});
+            }, 10);
           }
         }, 0);
       }
@@ -590,11 +603,24 @@ function blockKeyboardShortcuts() {
       
       // Immediately force back to fullscreen (rubber-band effect)
       if (isLocked) {
+        // Create a user click event to trigger fullscreen
+        const clickEvent = new MouseEvent('click', {
+          bubbles: true,
+          cancelable: true,
+          view: window
+        });
+        
         setTimeout(() => {
           if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen({
-              navigationUI: "hide"
-            }).catch(() => {});
+            // Trigger a click on the document first to create user gesture
+            document.documentElement.dispatchEvent(clickEvent);
+            
+            // Then request fullscreen
+            setTimeout(() => {
+              document.documentElement.requestFullscreen({
+                navigationUI: "hide"
+              }).catch(() => {});
+            }, 10);
           }
         }, 0);
       }
@@ -644,12 +670,25 @@ function forceReenterFullscreen() {
   
   console.log('HocusFocus: Forcing fullscreen re-entry...');
   
-  // Simple and effective force fullscreen
+  // Create a user click event to trigger fullscreen
+  const clickEvent = new MouseEvent('click', {
+    bubbles: true,
+    cancelable: true,
+    view: window
+  });
+  
+  // Simple and effective force fullscreen with user gesture
   const forceFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen({
-        navigationUI: "hide"
-      }).catch(() => {});
+      // Trigger a click on the document first to create user gesture
+      document.documentElement.dispatchEvent(clickEvent);
+      
+      // Then request fullscreen
+      setTimeout(() => {
+        document.documentElement.requestFullscreen({
+          navigationUI: "hide"
+        }).catch(() => {});
+      }, 10);
     }
   };
   
