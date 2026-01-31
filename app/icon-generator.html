@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; }
+    canvas { border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = 128;
+    canvas.height = 128;
+    
+    // Draw gradient background
+    const gradient = ctx.createLinearGradient(0, 0, 128, 128);
+    gradient.addColorStop(0, '#10b981');
+    gradient.addColorStop(1, '#14b8a6');
+    ctx.fillStyle = gradient;
+    ctx.roundRect(0, 0, 128, 128, 24);
+    ctx.fill();
+    
+    // Draw lock shape
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.roundRect(20, 50, 88, 56, 8);
+    ctx.fill();
+    
+    // Draw lock shackle
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(64, 50, 16, Math.PI, 0, false);
+    ctx.stroke();
+    
+    // Draw lock hole
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(64, 78, 4, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Download as data URLs for different sizes
+    const downloadImage = (size) => {
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = size;
+      tempCanvas.height = size;
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCtx.drawImage(canvas, 0, 0, size, size);
+      console.log(`${size}px:`, tempCanvas.toDataURL());
+    };
+    
+    downloadImage(16);
+    downloadImage(48);
+    downloadImage(128);
+  </script>
+</body>
+</html>

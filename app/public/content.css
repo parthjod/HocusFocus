@@ -1,0 +1,27 @@
+/* HocusFocus Content Script Styles */
+
+/* Reset any conflicting styles */
+#hocusfocus-lock,
+.hocusfocus-password-overlay,
+.hocusfocus-password-dialog {
+  all: initial !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Ensure z-index is higher than any YouTube elements */
+#hocusfocus-lock {
+  z-index: 999999 !important;
+}
+
+.hocusfocus-password-overlay {
+  z-index: 999999 !important;
+}
+
+/* Prevent YouTube from interfering with our elements */
+#hocusfocus-lock * {
+  pointer-events: auto !important;
+}
+
+.hocusfocus-password-overlay * {
+  pointer-events: auto !important;
+}
